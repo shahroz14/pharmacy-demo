@@ -3,16 +3,19 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { AuthService } from './auth.service';
 import { DataService } from './data.service';
 import { ToastService } from './toast.service';
+import { InvoiceView } from './invoice-view';
+import { PrintService } from './print.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, InvoiceView],
   templateUrl: './app.html',
 })
 export class App {
   protected d = inject(DataService);
   protected toast = inject(ToastService);
   protected auth = inject(AuthService);
+  protected print = inject(PrintService);
   private router = inject(Router);
 
   protected logout() { this.auth.logout(); this.router.navigateByUrl('/login'); }

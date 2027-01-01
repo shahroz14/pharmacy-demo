@@ -25,7 +25,7 @@ const eom = (y, m) => iso(new Date(Date.UTC(y, m, 0))); // m is 1-12
 const eomFrom = (s, months) => { const d = D(s); return eom(d.getUTCFullYear(), d.getUTCMonth() + 1 + months); };
 const diffDays = (a, b) => Math.round((D(a) - D(b)) / 864e5);
 
-const shop = { name: 'Luqmaan Pharmacy', address: 'Chauraha Hathi Khana, Rampur', owner: 'Mohsin Raza Khan', demoDate: TODAY, demoTime: NOW };
+const shop = { name: 'Luqmaan Pharmacy', address: 'Chauraha Hathi Khana, Rampur', owner: 'Mohsin Raza Khan', gstin: '09XXXXX0000X1ZX (sample)', drugLicense: 'RAM/20B/SAMPLE (sample)', demoDate: TODAY, demoTime: NOW };
 
 const suppliers = [
   { id: 'S1', name: 'Apex Pharma', city: 'Rampur', prefix: 'AP', creditDays: 15, minOrder: 5000, returnWindowDays: 60, acceptExpiredDays: 90 },

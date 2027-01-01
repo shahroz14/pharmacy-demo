@@ -3,5 +3,7 @@
   "address": "Chauraha Hathi Khana, Rampur",
   "owner": "Mohsin Raza Khan",
   "demoDate": "2027-01-01",
-  "demoTime": "15:00"
+  "demoTime": "15:00",
+  "gstin": "09XXXXX0000X1ZX (sample)",
+  "drugLicense": "RAM/20B/SAMPLE (sample)"
 }

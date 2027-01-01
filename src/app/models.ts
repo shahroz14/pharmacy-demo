@@ -1,4 +1,4 @@
-export interface Shop { name: string; address: string; owner: string; demoDate: string; demoTime: string; }
+export interface Shop { name: string; address: string; owner: string; gstin?: string; drugLicense?: string; demoDate: string; demoTime: string; }
 
 export interface Supplier {
   id: string; name: string; city: string; creditDays: number; minOrder: number;

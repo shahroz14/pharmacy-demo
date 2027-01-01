@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DataService } from '../data.service';
 import { Invoice, Item, Payment, SaleLine } from '../models';
+import { PrintService } from '../print.service';
 import { ToastService } from '../toast.service';
 import { computeTotals, fmtMonth, inr2 } from '../util';
 
@@ -92,6 +93,7 @@ interface CartLine { itemId: number; qty: number; }
 export class Billing {
   protected d = inject(DataService);
   private toast = inject(ToastService);
+  private print = inject(PrintService);
   protected inr2 = inr2; protected fmtMonth = fmtMonth; protected abs = Math.abs;
   protected payments: Payment[] = ['cash', 'upi', 'card', 'credit'];
 
@@ -158,5 +160,6 @@ export class Billing {
     this.d.addInvoice(inv);
     this.cart.set([]); this.doctor.set(''); this.regNo.set(''); this.patient.set(''); this.age.set(''); this.customerId.set('');
     this.toast.show(`${inv.no} saved for ${inr2(inv.total)}${whatsapp ? ' and sent on WhatsApp (demo)' : ''}. Stock and dashboard updated.`);
+    if (!whatsapp) this.print.open(inv);
   }
 }

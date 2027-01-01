@@ -12,6 +12,7 @@
     <nav aria-label="Sections">
       @if (auth.can('owner')) { <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Owner dashboard</span><span class="short">Home</span></a> }
       <a routerLink="/billing" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Billing counter</span><span class="short">Billing</span></a>
+      <a routerLink="/sales" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Sales</span><span class="short">Sales</span></a>
       <a routerLink="/stock" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="lbl"><span class="full">Stock &amp; expiry</span><span class="short">Stock</span></span> <span class="count">{{ atRisk() }}</span></a>
       @if (auth.can('owner')) { <a routerLink="/purchase" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Purchase orders</span><span class="short">Orders</span></a> }
       <a routerLink="/register" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Drug registers</span><span class="short">Register</span></a>
@@ -28,3 +29,17 @@
   <main><router-outlet /></main>
 </div>
 @if (toast.message(); as m) { <div class="toast" role="status">{{ m }}</div> }
+@if (print.invoice(); as inv) {
+  <div class="overlay" role="dialog" aria-label="Bill preview">
+    <div class="overlay-bar">
+      <div class="chips" role="group" aria-label="Paper">
+        <button class="chip" type="button" [attr.aria-pressed]="print.format() === 'thermal'" (click)="print.format.set('thermal')">Thermal receipt 80 mm</button>
+        <button class="chip" type="button" [attr.aria-pressed]="print.format() === 'a4'" (click)="print.format.set('a4')">A4 invoice</button>
+      </div>
+      <span class="sp"></span>
+      <button class="btn primary" type="button" (click)="print.print()">Print</button>
+      <button class="btn" type="button" (click)="print.close()">Close</button>
+    </div>
+    <div class="sheet-scroll"><app-invoice [invoice]="inv" [format]="print.format()" /></div>
+  </div>
+}
