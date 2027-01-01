@@ -1,0 +1,30 @@
+<div class="demo-bar">
+  <span><b>Design preview.</b> Sample data in JSON files and a made-up shop. Changes live in memory and reset on reload.</span>
+  <span>Working name: PharmaDesk</span>
+</div>
+<div class="shell" [class.bare]="!auth.user()">
+  @if (auth.user(); as u) {
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M26 8h12a2 2 0 0 1 2 2v14h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H40v14a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2V40H10a2 2 0 0 1-2-2V26a2 2 0 0 1 2-2h14V10a2 2 0 0 1 2-2z"/></svg></div>
+      <div><b>{{ d.shop().name }}</b><small>{{ d.shop().address }}</small></div>
+    </div>
+    <nav aria-label="Sections">
+      @if (auth.can('owner')) { <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Owner dashboard</span><span class="short">Home</span></a> }
+      <a routerLink="/billing" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Billing counter</span><span class="short">Billing</span></a>
+      <a routerLink="/stock" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="lbl"><span class="full">Stock &amp; expiry</span><span class="short">Stock</span></span> <span class="count">{{ atRisk() }}</span></a>
+      @if (auth.can('owner')) { <a routerLink="/purchase" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Purchase orders</span><span class="short">Orders</span></a> }
+      <a routerLink="/register" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Drug registers</span><span class="short">Register</span></a>
+      @if (auth.can('owner')) { <a routerLink="/compare" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="full">Compare</span><span class="short">Compare</span></a> }
+    </nav>
+    <div class="rail-foot">
+      <span class="note">Signed in as <b>{{ u.name }}</b></span>
+      <span class="note">Demo time: 1 Jan 2027, 3:00 pm</span>
+      <button class="theme-btn" type="button" (click)="logout()">Sign out</button>
+      <button class="theme-btn" type="button" (click)="toggleTheme()">Theme</button>
+    </div>
+  </aside>
+  }
+  <main><router-outlet /></main>
+</div>
+@if (toast.message(); as m) { <div class="toast" role="status">{{ m }}</div> }

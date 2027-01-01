@@ -1,0 +1,5 @@
+[
+{"id":"S1","name":"Apex Pharma","city":"Rampur","creditDays":15,"minOrder":5000,"returnWindowDays":60,"acceptExpiredDays":90},
+{"id":"S2","name":"Medico Distributors","city":"Moradabad","creditDays":30,"minOrder":10000,"returnWindowDays":90,"acceptExpiredDays":60},
+{"id":"S3","name":"Sri Ganesh Agencies","city":"Bareilly","creditDays":7,"minOrder":3000,"returnWindowDays":45,"acceptExpiredDays":30}
+]
