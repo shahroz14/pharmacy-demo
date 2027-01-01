@@ -11,6 +11,5 @@ export const routes: Routes = [
   { path: 'stock', title: 'Stock & expiry', canActivate: [authGuard], loadComponent: () => import('./pages/stock').then((m) => m.Stock) },
   { path: 'purchase', title: 'Purchase orders', canActivate: [authGuard], data: owner, loadComponent: () => import('./pages/purchase').then((m) => m.Purchase) },
   { path: 'register', title: 'Drug registers', canActivate: [authGuard], loadComponent: () => import('./pages/register').then((m) => m.Register) },
-  { path: 'compare', title: 'Compare', canActivate: [authGuard], data: owner, loadComponent: () => import('./pages/compare').then((m) => m.Compare) },
   { path: '**', redirectTo: 'dashboard' },
 ];
